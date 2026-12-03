@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta
     name="description"
-    content="Responsive Kalenderübersicht von FriendCal">
+    content="Gemeinsamer Freundeskalender FriendCal">
 
   <title>Kalender | FriendCal</title>
 
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/calendar.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="calendar.js" defer></script>
 </head>
 
 <body class="app-page">
@@ -34,63 +33,436 @@
         </button>
       </div>
 
-      <nav class="sidebar-navigation" aria-label="Kalender auswählen">
+      <nav class="sidebar-navigation" aria-label="Ansicht auswählen">
         <p class="sidebar-navigation__label">Kalender</p>
-
         <ul>
           <li>
             <a
               class="sidebar-link is-active"
               href="#calendar"
+              data-view="calendar"
               data-view-title="Mein Kalender">
               <span class="sidebar-link__icon" aria-hidden="true">M</span>
               <span>Mein Kalender</span>
             </a>
           </li>
-
           <li>
             <a
               class="sidebar-link"
               href="#calendar"
+              data-view="groups"
               data-view-title="Gruppenkalender">
               <span class="sidebar-link__icon sidebar-link__icon--blue" aria-hidden="true">G</span>
               <span>Gruppenkalender</span>
             </a>
           </li>
-
           <li>
             <a
               class="sidebar-link"
               href="#calendar"
-              data-view-title="Freundeskalender">
-              <span class="sidebar-link__icon sidebar-link__icon--gold" aria-hidden="true">F</span>
-              <span>Freundeskalender</span>
-            </a>
-          </li>
-
-          <li>
-            <a
-              class="sidebar-link"
-              href="#calendar"
+              data-view="availability"
               data-view-title="Freie Zeit">
               <span class="sidebar-link__icon sidebar-link__icon--green" aria-hidden="true">Z</span>
               <span>Freie Zeit</span>
             </a>
           </li>
-        </ul>
-
-        <p class="sidebar-navigation__label">Organisation</p>
-
-        <ul>
           <li>
             <a
               class="sidebar-link"
               href="#calendar"
+              data-view="invitations"
               data-view-title="Einladungen">
-              <span class="sidebar-link__icon sidebar-link__icon--neutral" aria-hidden="true">E</span>
+              <span class="sidebar-link__icon sidebar-link__icon--gold" aria-hidden="true">E</span>
               <span>Einladungen</span>
-              <span class="sidebar-link__badge" aria-label="2 offene Einladungen">2</span>
+              <span class="sidebar-link__badge" id="invitation-count">0</span>
             </a>
           </li>
+        </ul>
 
+        <p class="sidebar-navigation__label">Organisation</p>
+        <ul>
           <li>
+            <a
+              class="sidebar-link"
+              href="#groups"
+              data-view="group-management"
+              data-view-title="Gruppen verwalten">
+              <span class="sidebar-link__icon sidebar-link__icon--neutral" aria-hidden="true">V</span>
+              <span>Gruppen verwalten</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="sidebar-link"
+              href="#common-time"
+              data-view="common-time"
+              data-view-title="Gemeinsame Zeit">
+              <span class="sidebar-link__icon sidebar-link__icon--green" aria-hidden="true">+</span>
+              <span>Gemeinsame Zeit</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-profile">
+        <span class="avatar" id="profile-avatar" aria-hidden="true">FC</span>
+        <div>
+          <strong id="profile-name">Benutzer</strong>
+          <button class="text-button" id="logout-button" type="button">Abmelden</button>
+        </div>
+      </div>
+    </aside>
+
+    <button
+      class="sidebar-backdrop"
+      id="sidebar-backdrop"
+      type="button"
+      aria-label="Navigation schliessen">
+    </button>
+
+    <div class="app-content">
+      <header class="topbar">
+        <button
+          class="icon-button menu-button"
+          id="menu-button"
+          type="button"
+          aria-label="Navigation öffnen"
+          aria-controls="sidebar"
+          aria-expanded="false">
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+
+        <div>
+          <p class="eyebrow">Freundeskalender</p>
+          <h1 id="view-title">Mein Kalender</h1>
+        </div>
+
+        <button
+          class="button button--primary topbar__action"
+          id="new-event-button"
+          type="button">
+          <span aria-hidden="true">+</span>
+          <span>Neuer Eintrag</span>
+        </button>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <output class="app-status" id="app-status" aria-live="polite"></output>
+
+        <section class="welcome-card" aria-labelledby="welcome-title">
+          <div>
+            <p class="eyebrow">Übersicht</p>
+            <h2 id="welcome-title">Hallo <span id="welcome-name">!</span></h2>
+            <p id="view-description">
+              Hier siehst du deine privaten, geteilten und gemeinsamen Termine.
+            </p>
+          </div>
+
+          <div class="summary" aria-label="Kalenderzusammenfassung">
+            <span><strong id="event-total">0</strong> Termine</span>
+            <span><strong id="group-total">0</strong> Gruppen</span>
+          </div>
+        </section>
+
+        <section class="calendar-card" id="calendar-section" aria-labelledby="calendar-title">
+          <div class="calendar-toolbar">
+            <h2 id="calendar-title">Monat</h2>
+
+            <div class="calendar-controls">
+              <button
+                class="button button--secondary"
+                id="today-button"
+                type="button">
+                Heute
+              </button>
+              <button
+                class="icon-button icon-button--bordered"
+                id="previous-month"
+                type="button"
+                aria-label="Vorheriger Monat">
+                <span aria-hidden="true">&lsaquo;</span>
+              </button>
+              <button
+                class="icon-button icon-button--bordered"
+                id="next-month"
+                type="button"
+                aria-label="Nächster Monat">
+                <span aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="legend" aria-label="Legende">
+            <span><i class="legend__dot legend__dot--private"></i> Privat</span>
+            <span><i class="legend__dot legend__dot--group"></i> Gruppe/Geteilt</span>
+            <span><i class="legend__dot legend__dot--free"></i> Freie Zeit</span>
+          </div>
+
+          <div class="calendar-scroll">
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+
+          <p class="empty-state is-hidden" id="calendar-empty">
+            In dieser Ansicht gibt es noch keine Einträge.
+          </p>
+        </section>
+
+        <section
+          class="panel-section is-hidden"
+          id="groups-section"
+          aria-labelledby="groups-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Organisation</p>
+              <h2 id="groups-title">Meine Gruppen</h2>
+            </div>
+            <button class="button button--primary" id="new-group-button" type="button">
+              Gruppe erstellen
+            </button>
+          </div>
+          <div class="card-grid" id="group-list"></div>
+        </section>
+
+        <section
+          class="panel-section is-hidden"
+          id="common-time-section"
+          aria-labelledby="common-time-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Freie Zeit vergleichen</p>
+              <h2 id="common-time-title">Gemeinsame Zeit finden</h2>
+            </div>
+          </div>
+
+          <form class="form-grid" id="common-time-form">
+            <div class="form-field form-field--wide">
+              <label for="common-users">Mindestens zwei Personen</label>
+              <select id="common-users" name="userIds" multiple size="5" required></select>
+              <small>Mehrere Personen mit Ctrl beziehungsweise Cmd auswählen.</small>
+            </div>
+            <div class="form-field">
+              <label for="common-from">Von</label>
+              <input id="common-from" name="from" type="datetime-local" required>
+            </div>
+            <div class="form-field">
+              <label for="common-to">Bis</label>
+              <input id="common-to" name="to" type="datetime-local" required>
+            </div>
+            <div class="form-actions form-field--wide">
+              <button class="button button--primary" type="submit">
+                Überschneidungen suchen
+              </button>
+            </div>
+          </form>
+
+          <div class="result-list" id="common-time-results"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 FriendCal</p>
+        <p>Gemeinsam Zeit finden</p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="modal" id="event-dialog" aria-labelledby="event-dialog-title">
+    <form class="modal__content" id="event-form">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">Kalendereintrag</p>
+          <h2 id="event-dialog-title">Neuer Eintrag</h2>
+        </div>
+        <button class="icon-button" data-close-dialog type="button" aria-label="Dialog schliessen">
+          &times;
+        </button>
+      </div>
+
+      <input id="event-id" name="id" type="hidden">
+
+      <div class="form-grid">
+        <div class="form-field form-field--wide">
+          <label for="event-title">Titel</label>
+          <input id="event-title" name="title" maxlength="150" required>
+        </div>
+        <div class="form-field form-field--wide">
+          <label for="event-description">Beschreibung</label>
+          <textarea id="event-description" name="description" rows="3"></textarea>
+        </div>
+        <div class="form-field form-field--wide">
+          <label for="event-location">Ort</label>
+          <input id="event-location" name="location" maxlength="255">
+        </div>
+        <div class="form-field">
+          <label for="event-start">Beginn</label>
+          <input id="event-start" name="startTime" type="datetime-local" required>
+        </div>
+        <div class="form-field">
+          <label for="event-end">Ende</label>
+          <input id="event-end" name="endTime" type="datetime-local" required>
+        </div>
+        <div class="form-field">
+          <label for="event-type">Art</label>
+          <select id="event-type" name="eventType">
+            <option value="appointment">Fester Termin</option>
+            <option value="availability">Freie Zeit</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="event-visibility">Sichtbarkeit</label>
+          <select id="event-visibility" name="visibility">
+            <option value="private">Nur ich</option>
+            <option value="group">Meine Gruppe</option>
+            <option value="shared">Eingeladene Personen</option>
+          </select>
+        </div>
+        <div class="form-field form-field--wide is-hidden" id="event-group-field">
+          <label for="event-group">Gruppe</label>
+          <select id="event-group" name="groupId"></select>
+        </div>
+        <div class="form-field form-field--wide" id="event-participants-field">
+          <label for="event-participants">Personen direkt einladen</label>
+          <select id="event-participants" name="participantIds" multiple size="4"></select>
+          <small>Weitere Personen können später in der Detailansicht eingeladen werden.</small>
+        </div>
+        <label class="check-field form-field--wide">
+          <input id="event-plus-one" name="allowPlusOne" type="checkbox">
+          <span>Begleitperson erlauben</span>
+        </label>
+        <div class="form-field">
+          <label for="event-maximum">Maximale Teilnehmerzahl</label>
+          <input id="event-maximum" name="maxParticipants" type="number" min="1">
+        </div>
+        <div class="form-field">
+          <label for="event-deadline">Anmeldefrist</label>
+          <input id="event-deadline" name="registrationDeadline" type="datetime-local">
+        </div>
+      </div>
+
+      <output class="form-status" id="event-form-status" aria-live="polite"></output>
+
+      <div class="form-actions">
+        <button class="button button--danger is-hidden" id="delete-event-button" type="button">
+          Löschen
+        </button>
+        <span class="form-actions__spacer"></span>
+        <button class="button button--secondary" data-close-dialog type="button">
+          Abbrechen
+        </button>
+        <button class="button button--primary" type="submit">
+          Speichern
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="modal__content">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow" id="detail-type">Termin</p>
+          <h2 id="detail-title">Details</h2>
+        </div>
+        <button class="icon-button" data-close-dialog type="button" aria-label="Dialog schliessen">
+          &times;
+        </button>
+      </div>
+
+      <dl class="detail-list" id="event-details"></dl>
+
+      <section class="modal__section">
+        <h3>Teilnehmende</h3>
+        <div class="participant-list" id="participant-list"></div>
+      </section>
+
+      <form class="modal__section form-grid is-hidden" id="response-form">
+        <h3 class="form-field--wide">Auf Einladung antworten</h3>
+        <div class="form-field">
+          <label for="response-status">Status</label>
+          <select id="response-status" name="status">
+            <option value="interested">Interessiert</option>
+            <option value="accepted">Zugesagt</option>
+            <option value="declined">Abgesagt</option>
+          </select>
+        </div>
+        <div class="form-field" id="response-plus-one-field">
+          <label for="response-plus-one">Name der Begleitperson</label>
+          <input id="response-plus-one" name="plusOneName" maxlength="100">
+        </div>
+        <div class="form-actions form-field--wide">
+          <button class="button button--primary" type="submit">Antwort speichern</button>
+        </div>
+      </form>
+
+      <form class="modal__section form-grid is-hidden" id="invite-form">
+        <h3 class="form-field--wide">Person einladen</h3>
+        <div class="form-field form-field--wide">
+          <label for="invite-user">Benutzer</label>
+          <select id="invite-user" name="userId" required></select>
+        </div>
+        <div class="form-actions form-field--wide">
+          <button class="button button--secondary" type="submit">Einladung senden</button>
+        </div>
+      </form>
+
+      <output class="form-status" id="detail-status" aria-live="polite"></output>
+
+      <div class="form-actions">
+        <span class="form-actions__spacer"></span>
+        <button class="button button--secondary" data-close-dialog type="button">
+          Schliessen
+        </button>
+        <button class="button button--primary is-hidden" id="edit-event-button" type="button">
+          Bearbeiten
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="group-dialog" aria-labelledby="group-dialog-title">
+    <form class="modal__content" id="group-form">
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">Freundesgruppe</p>
+          <h2 id="group-dialog-title">Gruppe erstellen</h2>
+        </div>
+        <button class="icon-button" data-close-dialog type="button" aria-label="Dialog schliessen">
+          &times;
+        </button>
+      </div>
+
+      <input id="group-id" name="id" type="hidden">
+
+      <div class="form-grid">
+        <div class="form-field form-field--wide">
+          <label for="group-name">Gruppenname</label>
+          <input id="group-name" name="name" maxlength="100" required>
+        </div>
+        <div class="form-field form-field--wide">
+          <label for="group-description">Beschreibung</label>
+          <textarea id="group-description" name="description" rows="3"></textarea>
+        </div>
+        <div class="form-field form-field--wide">
+          <label for="group-new-member">Mitglied hinzufügen (optional)</label>
+          <select id="group-new-member" name="memberUserId"></select>
+        </div>
+      </div>
+
+      <output class="form-status" id="group-form-status" aria-live="polite"></output>
+
+      <div class="form-actions">
+        <button class="button button--danger is-hidden" id="delete-group-button" type="button">
+          Gruppe löschen
+        </button>
+        <span class="form-actions__spacer"></span>
+        <button class="button button--secondary" data-close-dialog type="button">
+          Abbrechen
+        </button>
+        <button class="button button--primary" type="submit">
+          Speichern
+        </button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

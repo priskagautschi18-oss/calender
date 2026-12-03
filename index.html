@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +9,8 @@
 
   <title>Anmelden | FriendCal</title>
 
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/login.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="login.js" defer></script>
 </head>
 
 <body class="login-page">
@@ -20,7 +19,6 @@
   <main class="login-layout">
     <section class="login-intro" aria-labelledby="intro-title">
       <p class="eyebrow eyebrow--light">Gemeinsam Zeit finden</p>
-
       <h1 id="intro-title">FriendCal</h1>
 
       <p class="login-intro__lead">
@@ -28,41 +26,36 @@
         persönlichen Pläne an einem Ort im Blick.
       </p>
 
-      <ul class="login-benefits" aria-label="Vorteile von FriendCal">
-        <li>Private und gemeinsame Termine</li>
-        <li>Kalender für deine Freundesgruppen</li>
-        <li>Spontane freie Zeit sichtbar machen</li>
-      </ul>
+      <aside class="demo-hint demo-hint--intro" aria-label="Demo-Zugang">
+        <strong>Demo-Zugang</strong>
+        <span>Benutzername: <code>priska</code></span>
+        <span>Passwort: <code>Demo123!</code></span>
+      </aside>
     </section>
 
     <section class="login-panel" aria-labelledby="login-title">
       <div class="login-card">
         <p class="eyebrow">Willkommen zurück</p>
-
         <h2 id="login-title">Anmelden</h2>
 
         <p class="login-card__intro">
-          Melde dich an, um deine Kalender zu öffnen.
+          Melde dich mit deinem Benutzernamen oder deiner E-Mail-Adresse an.
         </p>
 
         <form class="form" id="login-form">
           <div class="form-field">
-            <label for="email">E-Mail-Adresse</label>
+            <label for="identifier">Benutzername oder E-Mail-Adresse</label>
             <input
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="name@beispiel.ch"
+              id="identifier"
+              name="identifier"
+              type="text"
+              autocomplete="username"
+              placeholder="z. B. priska"
               required>
           </div>
 
           <div class="form-field">
-            <div class="label-row">
-              <label for="password">Passwort</label>
-              <a href="#">Passwort vergessen?</a>
-            </div>
-
+            <label for="password">Passwort</label>
             <input
               id="password"
               name="password"
@@ -72,7 +65,10 @@
               required>
           </div>
 
-          <button class="button button--primary button--full" type="submit">
+          <button
+            class="button button--primary button--full"
+            id="login-button"
+            type="submit">
             Anmelden
           </button>
 
@@ -83,9 +79,6 @@
           </output>
         </form>
 
-        <p class="login-card__footer">
-          Noch kein Konto? <a href="#">Konto erstellen</a>
-        </p>
       </div>
     </section>
   </main>
@@ -94,5 +87,4 @@
     <p>&copy; 2026 FriendCal</p>
   </footer>
 </body>
-
 </html>
