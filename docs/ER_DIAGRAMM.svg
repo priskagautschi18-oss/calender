@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">FriendCal ER-Diagramm</title>
+  <desc id="desc">Fünf Entitäten mit acht 1:N-Beziehungen und zwei aufgelösten N:M-Beziehungen.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f3ee; }
+      .box { fill: #fff; stroke: #b9aaa0; stroke-width: 2; }
+      .header { fill: #2d2926; }
+      .header-accent { fill: #c42a16; }
+      .title { fill: #fff; font: 700 24px Arial, sans-serif; }
+      .field { fill: #2d2926; font: 17px Consolas, monospace; }
+      .type { fill: #645c56; font: 15px Consolas, monospace; text-anchor: end; }
+      .key { fill: #c42a16; font: 700 14px Arial, sans-serif; }
+      .row { stroke: #eadfd7; stroke-width: 1; }
+      .relation { fill: none; stroke: #286b9f; stroke-width: 3; }
+      .relation-alt { fill: none; stroke: #347a4b; stroke-width: 3; }
+      .cardinality { fill: #2d2926; font: 700 16px Arial, sans-serif; }
+      .caption { fill: #2d2926; font: 700 34px Arial, sans-serif; }
+      .subtitle { fill: #645c56; font: 18px Arial, sans-serif; }
+    </style>
+    <marker id="many" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#286b9f" stroke-width="1.8"/>
+    </marker>
+    <marker id="manyGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#347a4b" stroke-width="1.8"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1800" height="1100"/>
+  <text class="caption" x="60" y="55">FriendCal – ER-Diagramm</text>
+  <text class="subtitle" x="60" y="86">5 Entitäten · 8 Beziehungen 1:N · 2 aufgelöste Beziehungen N:M · normalisiert bis 3NF</text>
+
+  <!-- Beziehungen hinter den Tabellen -->
+  <path class="relation" marker-end="url(#many)" d="M420 390 H485 V175 H550"/>
+  <text class="cardinality" x="430" y="380">1</text><text class="cardinality" x="525" y="165">N</text>
+
+  <path class="relation" marker-end="url(#many)" d="M420 420 H465 V115 H1240 V345 H1300"/>
+  <text class="cardinality" x="430" y="412">1</text><text class="cardinality" x="1270" y="337">N</text>
+
+  <path class="relation-alt" marker-end="url(#manyGreen)" d="M420 520 H485 V875 H540"/>
+  <text class="cardinality" x="430" y="512">1</text><text class="cardinality" x="515" y="867">N</text>
+
+  <path class="relation-alt" marker-end="url(#manyGreen)" d="M420 555 H590 V455 H650"/>
+  <text class="cardinality" x="430" y="547">1</text><text class="cardinality" x="620" y="447">N</text>
+
+  <path class="relation-alt" marker-end="url(#manyGreen)" d="M420 590 H610 V610 H650"/>
+  <text class="cardinality" x="430" y="582">1</text><text class="cardinality" x="620" y="602">N</text>
+
+  <path class="relation" marker-end="url(#many)" d="M930 195 H1190 V455 H1300"/>
+  <text class="cardinality" x="945" y="187">1</text><text class="cardinality" x="1270" y="447">N</text>
+
+  <path class="relation-alt" marker-end="url(#manyGreen)" d="M740 290 V760"/>
+  <text class="cardinality" x="752" y="315">1</text><text class="cardinality" x="752" y="750">N</text>
+
+  <path class="relation-alt" marker-end="url(#manyGreen)" d="M1300 680 H1220 V565 H1150"/>
+  <text class="cardinality" x="1270" y="672">1</text><text class="cardinality" x="1165" y="557">N</text>
+
+  <!-- users -->
+  <g transform="translate(60 300)">
+    <rect class="box" width="360" height="300" rx="8"/>
+    <rect class="header" width="360" height="48" rx="8"/>
+    <rect class="header" y="40" width="360" height="8"/>
+    <text class="title" x="18" y="32">users</text>
+    <g transform="translate(0 48)">
+      <line class="row" x1="0" y1="42" x2="360" y2="42"/><text class="field" x="16" y="28">id</text><text class="key" x="115" y="27">PK</text><text class="type" x="344" y="28">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="84" x2="360" y2="84"/><text class="field" x="16" y="70">username</text><text class="key" x="145" y="69">UQ</text><text class="type" x="344" y="70">VARCHAR(50)</text>
+      <line class="row" x1="0" y1="126" x2="360" y2="126"/><text class="field" x="16" y="112">name</text><text class="type" x="344" y="112">VARCHAR(100)</text>
+      <line class="row" x1="0" y1="168" x2="360" y2="168"/><text class="field" x="16" y="154">email</text><text class="key" x="115" y="153">UQ</text><text class="type" x="344" y="154">VARCHAR(255)</text>
+      <line class="row" x1="0" y1="210" x2="360" y2="210"/><text class="field" x="16" y="196">password_hash</text><text class="type" x="344" y="196">VARCHAR(255)</text>
+      <text class="field" x="16" y="238">created_at</text><text class="type" x="344" y="238">TIMESTAMP</text>
+    </g>
+  </g>
+
+  <!-- friend_groups -->
+  <g transform="translate(550 120)">
+    <rect class="box" width="380" height="255" rx="8"/>
+    <rect class="header" width="380" height="48" rx="8"/>
+    <rect class="header" y="40" width="380" height="8"/>
+    <text class="title" x="18" y="32">friend_groups</text>
+    <g transform="translate(0 48)">
+      <line class="row" x1="0" y1="42" x2="380" y2="42"/><text class="field" x="16" y="28">id</text><text class="key" x="115" y="27">PK</text><text class="type" x="364" y="28">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="84" x2="380" y2="84"/><text class="field" x="16" y="70">name</text><text class="type" x="364" y="70">VARCHAR(100)</text>
+      <line class="row" x1="0" y1="126" x2="380" y2="126"/><text class="field" x="16" y="112">description</text><text class="type" x="364" y="112">VARCHAR(500)</text>
+      <line class="row" x1="0" y1="168" x2="380" y2="168"/><text class="field" x="16" y="154">created_by</text><text class="key" x="155" y="153">FK</text><text class="type" x="364" y="154">INT UNSIGNED</text>
+      <text class="field" x="16" y="196">created_at</text><text class="type" x="364" y="196">TIMESTAMP</text>
+    </g>
+  </g>
+
+  <!-- event_participants -->
+  <g transform="translate(650 405)">
+    <rect class="box" width="500" height="300" rx="8"/>
+    <rect class="header-accent" width="500" height="48" rx="8"/>
+    <rect class="header-accent" y="40" width="500" height="8"/>
+    <text class="title" x="18" y="32">event_participants</text>
+    <g transform="translate(0 48)">
+      <line class="row" x1="0" y1="42" x2="500" y2="42"/><text class="field" x="16" y="28">user_id</text><text class="key" x="165" y="27">PK · FK</text><text class="type" x="484" y="28">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="84" x2="500" y2="84"/><text class="field" x="16" y="70">event_id</text><text class="key" x="165" y="69">PK · FK</text><text class="type" x="484" y="70">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="126" x2="500" y2="126"/><text class="field" x="16" y="112">status</text><text class="type" x="484" y="112">ENUM</text>
+      <line class="row" x1="0" y1="168" x2="500" y2="168"/><text class="field" x="16" y="154">responded_at</text><text class="type" x="484" y="154">DATETIME</text>
+      <line class="row" x1="0" y1="210" x2="500" y2="210"/><text class="field" x="16" y="196">invited_by_user_id</text><text class="key" x="270" y="195">FK</text><text class="type" x="484" y="196">INT UNSIGNED</text>
+      <text class="field" x="16" y="238">plus_one_name</text><text class="type" x="484" y="238">VARCHAR(100)</text>
+    </g>
+  </g>
+
+  <!-- group_members -->
+  <g transform="translate(540 790)">
+    <rect class="box" width="400" height="255" rx="8"/>
+    <rect class="header-accent" width="400" height="48" rx="8"/>
+    <rect class="header-accent" y="40" width="400" height="8"/>
+    <text class="title" x="18" y="32">group_members</text>
+    <g transform="translate(0 48)">
+      <line class="row" x1="0" y1="42" x2="400" y2="42"/><text class="field" x="16" y="28">user_id</text><text class="key" x="150" y="27">PK · FK</text><text class="type" x="384" y="28">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="84" x2="400" y2="84"/><text class="field" x="16" y="70">group_id</text><text class="key" x="150" y="69">PK · FK</text><text class="type" x="384" y="70">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="126" x2="400" y2="126"/><text class="field" x="16" y="112">role</text><text class="type" x="384" y="112">ENUM</text>
+      <text class="field" x="16" y="154">joined_at</text><text class="type" x="384" y="154">TIMESTAMP</text>
+    </g>
+  </g>
+
+  <!-- events -->
+  <g transform="translate(1300 260)">
+    <rect class="box" width="440" height="685" rx="8"/>
+    <rect class="header" width="440" height="48" rx="8"/>
+    <rect class="header" y="40" width="440" height="8"/>
+    <text class="title" x="18" y="32">events</text>
+    <g transform="translate(0 48)">
+      <line class="row" x1="0" y1="42" x2="440" y2="42"/><text class="field" x="16" y="28">id</text><text class="key" x="130" y="27">PK</text><text class="type" x="424" y="28">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="84" x2="440" y2="84"/><text class="field" x="16" y="70">title</text><text class="type" x="424" y="70">VARCHAR(150)</text>
+      <line class="row" x1="0" y1="126" x2="440" y2="126"/><text class="field" x="16" y="112">description</text><text class="type" x="424" y="112">TEXT</text>
+      <line class="row" x1="0" y1="168" x2="440" y2="168"/><text class="field" x="16" y="154">location</text><text class="type" x="424" y="154">VARCHAR(255)</text>
+      <line class="row" x1="0" y1="210" x2="440" y2="210"/><text class="field" x="16" y="196">start_time</text><text class="type" x="424" y="196">DATETIME</text>
+      <line class="row" x1="0" y1="252" x2="440" y2="252"/><text class="field" x="16" y="238">end_time</text><text class="type" x="424" y="238">DATETIME</text>
+      <line class="row" x1="0" y1="294" x2="440" y2="294"/><text class="field" x="16" y="280">event_type</text><text class="type" x="424" y="280">ENUM</text>
+      <line class="row" x1="0" y1="336" x2="440" y2="336"/><text class="field" x="16" y="322">visibility</text><text class="type" x="424" y="322">ENUM</text>
+      <line class="row" x1="0" y1="378" x2="440" y2="378"/><text class="field" x="16" y="364">creator_id</text><text class="key" x="175" y="363">FK</text><text class="type" x="424" y="364">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="420" x2="440" y2="420"/><text class="field" x="16" y="406">group_id</text><text class="key" x="155" y="405">FK</text><text class="type" x="424" y="406">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="462" x2="440" y2="462"/><text class="field" x="16" y="448">allow_plus_one</text><text class="type" x="424" y="448">BOOLEAN</text>
+      <line class="row" x1="0" y1="504" x2="440" y2="504"/><text class="field" x="16" y="490">max_participants</text><text class="type" x="424" y="490">INT UNSIGNED</text>
+      <line class="row" x1="0" y1="546" x2="440" y2="546"/><text class="field" x="16" y="532">registration_deadline</text><text class="type" x="424" y="532">DATETIME</text>
+      <line class="row" x1="0" y1="588" x2="440" y2="588"/><text class="field" x="16" y="574">created_at</text><text class="type" x="424" y="574">TIMESTAMP</text>
+      <text class="field" x="16" y="616">updated_at</text><text class="type" x="424" y="616">TIMESTAMP</text>
+    </g>
+  </g>
+
+  <text class="subtitle" x="60" y="1070">PK = Primärschlüssel · FK = Fremdschlüssel · UQ = UNIQUE · Zwischentabellen lösen die N:M-Beziehungen auf.</text>
+</svg>
