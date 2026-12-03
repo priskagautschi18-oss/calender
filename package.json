@@ -1,0 +1,36 @@
+{
+  "name": "friendcal",
+  "version": "1.0.0",
+  "description": "Datenbankgestützter Freundeskalender mit Express, Sequelize und MariaDB",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:migrate:undo": "sequelize-cli db:migrate:undo:all",
+    "db:seed": "sequelize-cli db:seed:all",
+    "db:seed:undo": "sequelize-cli db:seed:undo:all",
+    "check": "node scripts/check.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "keywords": [
+    "calendar",
+    "express",
+    "sequelize",
+    "mariadb",
+    "mvc"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.15.3",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "sequelize-cli": "^6.6.3"
+  }
+}
