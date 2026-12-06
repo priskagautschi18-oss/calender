@@ -4,21 +4,21 @@ Stand: 2. Dezember 2026
 
 ## Zwischenabgabe
 
-| Vorgabe | Status | Nachweis |
-|---|---|---|
-| Projekt nach MVC-Pattern strukturiert | Erfüllt | `src/models`, `src/controllers`, `src/routes` |
-| Model Layer implementiert | Erfüllt | fünf Sequelize-Models |
-| Controller Layer implementiert | Erfüllt | Auth-, Event-, Group- und User-Controller |
-| Routes Layer implementiert | Erfüllt | Auth-, Event-, Group- und User-Router |
-| ORM integriert | Erfüllt | Sequelize und mysql2 |
-| Mindestens zwei Models mit Beziehung | Erfüllt | fünf Models, acht 1:N- und zwei N:M-Beziehungen |
-| Migrations und Seeders erstellt | Erfüllt | fünf Migrationen und zwei Seeders |
-| Service Layer für komplexe Logik | Erfüllt | Sichtbarkeit, Validierung, JOIN-Laden und gemeinsame Verfügbarkeit |
-| Dokumentation der Architektur | Erfüllt | `docs/ARCHITEKTUR.md` |
+| Vorgabe | Nachweis |
+|---|---|
+| Projekt nach MVC-Pattern strukturiert | `src/models`, `src/controllers`, `src/routes` |
+| Model Layer implementiert | fünf Sequelize-Models |
+| Controller Layer implementiert | Auth-, Event-, Group- und User-Controller |
+| Routes Layer implementiert | Auth-, Event-, Group- und User-Router |
+| ORM integriert | Sequelize und mysql2 |
+| Mindestens zwei Models mit Beziehung | fünf Models, acht 1:N- und zwei N:M-Beziehungen |
+| Migrations und Seeders erstellt | fünf Migrationen und zwei Seeders |
+| Service Layer für komplexe Logik | Sichtbarkeit, Validierung, JOIN-Laden und gemeinsame Verfügbarkeit |
+| Dokumentation der Architektur | `docs/ARCHITEKTUR.md` |
 
 ## Abgleich mit der gesamten Bewertungsvorlage
 
-### 1. Datenbankdesign - 15 Punkte
+### 1. Datenbankdesign
 
 | Kriterium | Aktueller Stand |
 |---|---|
@@ -27,7 +27,7 @@ Stand: 2. Dezember 2026
 | Beziehungen korrekt | Primär- und Fremdschlüssel sind in Models, Migrationen, SQL und DBML definiert. |
 | Datentypen passend | Datentypen, `NOT NULL`, `UNIQUE`, `CHECK` und Fremdschlüssel sind umgesetzt. |
 
-### 2. Datenbank-Implementation - 10 Punkte
+### 2. Datenbank-Implementation
 
 | Kriterium | Aktueller Stand |
 |---|---|
@@ -36,7 +36,7 @@ Stand: 2. Dezember 2026
 | Constraints umgesetzt | Primary Keys, zusammengesetzte Primary Keys, Foreign Keys, eindeutige Werte und CHECK-Constraints sind definiert. |
 | SQL-Dump | `database/FriendCal.sql` enthält Schema, Constraints und Testdaten. Der Live-Import ist noch offen. |
 
-### 3. REST API Backend - 30 Punkte
+### 3. REST API Backend
 
 | Kriterium | Aktueller Stand |
 |---|---|
@@ -46,11 +46,11 @@ Stand: 2. Dezember 2026
 | API-Dokumentation | Endpunkte, Bodies und Fehlercodes stehen in README und `docs/API.md`. |
 | Fehlerbehandlung | Einheitliche JSON-Fehler mit Status 400, 401, 403, 404, 409 und 500. |
 
-### 4. Frontend-Anbindung - 25 Punkte
+### 4. Frontend-Anbindung
 
 Das responsive Frontend lädt Termine dynamisch und unterstützt GET, POST, PUT und DELETE über `fetch`. Login, Gruppen, Einladungen und gemeinsame Verfügbarkeit sind ebenfalls angebunden. Smartphone-Ansichten wurden visuell geprüft; der End-to-End-Test mit einer echten MariaDB ist noch offen.
 
-### 5. Präsentation - 20 Punkte
+### 5. Präsentation
 
 Der Ablauf für eine 5–7-minütige Live-Demo, alle CRUD-Operationen, JOIN-Abfragen und mögliche Fachfragen ist in `docs/PRAESENTATION.md` vorbereitet. Die Live-Demo benötigt noch die echte MariaDB-Verbindung.
 
@@ -68,10 +68,4 @@ Der Ablauf für eine 5–7-minütige Live-Demo, alle CRUD-Operationen, JOIN-Abfr
 | Zusätzliche Begleitperson | `allow_plus_one` und `plus_one_name` sind modelliert und in Testdaten enthalten. |
 | Teilnehmerlimit | `max_participants` samt Constraint ist vorhanden. |
 | Anmeldefrist | `registration_deadline` samt Service-Validierung ist vorhanden. |
-
-## Noch vor der Endabgabe
-
-1. MariaDB-/Alwaysdata-Zugang in `.env` eintragen und den Live-Import testen.
-2. Aktualisiertes ER-Diagramm aus der DBML-Datei exportieren.
-3. Live-Demo und 5- bis 7-minütige Präsentation vorbereiten.
 
