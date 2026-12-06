@@ -36,7 +36,20 @@ FriendCal ist eine responsive, datenbankgestützte Kalender-Webanwendung für Fr
 npm install
 ```
 
-Die Werte in `.env` an die eigene Datenbank anpassen:
+Die öffentliche Vorlage `.env.example` enthält alle benötigten Variablen ohne
+echte Passwörter. Zuerst eine lokale `.env` daraus erstellen:
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
+```bash
+# macOS oder Linux
+cp .env.example .env
+```
+
+Anschliessend die Werte in `.env` an die eigene Datenbank anpassen:
 
 ```env
 PORT=3000
@@ -55,6 +68,7 @@ JWT_EXPIRES_IN=8h
 ```
 
 Für `JWT_SECRET` muss in einer echten Umgebung ein langer, zufälliger Wert verwendet werden.
+Die lokale `.env` wird durch `.gitignore` ausgeschlossen und darf nicht committed werden.
 
 ## Datenbank einrichten
 
