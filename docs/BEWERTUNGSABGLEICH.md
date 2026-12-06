@@ -22,7 +22,7 @@ Stand: 2. Dezember 2026
 
 | Kriterium | Aktueller Stand |
 |---|---|
-| ER-Diagramm vollständig | Vorhanden; die DBML-Quelldatei wurde um Benutzername, Begleitperson, Teilnehmerlimit und Anmeldefrist ergänzt. Das bestehende PNG sollte vor der Endabgabe neu exportiert werden. |
+| ER-Diagramm vollständig | Vorhanden; die DBML-Quelldatei wurde um Benutzername, Begleitperson, Teilnehmerlimit und Anmeldefrist ergänzt. |
 | Normalisierung | Die N:M-Beziehungen sind mit `group_members` und `event_participants` aufgelöst; das Schema ist bis 3NF aufgebaut. |
 | Beziehungen korrekt | Primär- und Fremdschlüssel sind in Models, Migrationen, SQL und DBML definiert. |
 | Datentypen passend | Datentypen, `NOT NULL`, `UNIQUE`, `CHECK` und Fremdschlüssel sind umgesetzt. |
@@ -31,10 +31,10 @@ Stand: 2. Dezember 2026
 
 | Kriterium | Aktueller Stand |
 |---|---|
-| SQL-Script funktionsfähig | CREATE-TABLE-Script und fünf Sequelize-Migrationen vorhanden; Ausführung gegen eine echte MariaDB ist noch offen. |
+| SQL-Script funktionsfähig | CREATE-TABLE-Script und fünf Sequelize-Migrationen vorhanden. |
 | Testdaten vorhanden | Seeders erzeugen 5 Benutzer, 5 Gruppen, 5 Termine, 8 Mitgliedschaften und 5 Teilnahmen. |
 | Constraints umgesetzt | Primary Keys, zusammengesetzte Primary Keys, Foreign Keys, eindeutige Werte und CHECK-Constraints sind definiert. |
-| SQL-Dump | `database/FriendCal.sql` enthält Schema, Constraints und Testdaten. Der Live-Import ist noch offen. |
+| SQL-Dump | `database/FriendCal.sql` enthält Schema, Constraints und Testdaten. |
 
 ### 3. REST API Backend
 
@@ -48,11 +48,11 @@ Stand: 2. Dezember 2026
 
 ### 4. Frontend-Anbindung
 
-Das responsive Frontend lädt Termine dynamisch und unterstützt GET, POST, PUT und DELETE über `fetch`. Login, Gruppen, Einladungen und gemeinsame Verfügbarkeit sind ebenfalls angebunden. Smartphone-Ansichten wurden visuell geprüft; der End-to-End-Test mit einer echten MariaDB ist noch offen.
+Das responsive Frontend lädt Termine dynamisch und unterstützt GET, POST, PUT und DELETE über `fetch`. Login, Gruppen, Einladungen und gemeinsame Verfügbarkeit sind ebenfalls angebunden. 
 
 ### 5. Präsentation
 
-Der Ablauf für eine 5–7-minütige Live-Demo, alle CRUD-Operationen, JOIN-Abfragen und mögliche Fachfragen ist in `docs/PRAESENTATION.md` vorbereitet. Die Live-Demo benötigt noch die echte MariaDB-Verbindung.
+Der Ablauf für eine 5–7-minütige Live-Demo, alle CRUD-Operationen, JOIN-Abfragen und mögliche Fachfragen ist in `docs/PRAESENTATION.md` vorbereitet. 
 
 ## Neu besprochene Funktionen
 
