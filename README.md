@@ -87,6 +87,16 @@ npm run db:seed
 
 Beim erneuten Import werden die fünf FriendCal-Tabellen in der ausgewählten Datenbank neu erstellt.
 
+## Datenbankmodell
+
+Das ER-Diagramm zeigt die fünf Tabellen, ihre Schlüssel und Beziehungen. Die
+beiden N:M-Beziehungen werden durch `group_members` und `event_participants`
+aufgelöst. Das Datenbankmodell ist bis zur dritten Normalform normalisiert.
+
+![ER-Diagramm von FriendCal](docs/ER_DIAGRAMM.svg)
+
+[ER-Diagramm in Originalgrösse öffnen](docs/ER_DIAGRAMM.svg)
+
 ## Anwendung starten
 
 ```bash
